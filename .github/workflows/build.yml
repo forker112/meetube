@@ -1,0 +1,35 @@
+name: Build Meetube Release APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Generate Dummy Keystore
+        run: |
+          keytool -genkeypair -v -keystore dummy.keystore -storepass android -alias dummykey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+
+      - name: Build Release APK
+        run: ./gradlew assembleRelease -Pandroid.injected.signing.store.file=$PWD/dummy.keystore -Pandroid.injected.signing.store.password=android -Pandroid.injected.signing.key.alias=dummykey -Pandroid.injected.signing.key.password=android
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: meetube-release-apk
+          path: "**/build/outputs/apk/release/*.apk"
