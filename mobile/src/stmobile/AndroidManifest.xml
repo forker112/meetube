@@ -139,7 +139,7 @@
             android:name="com.newtube.mobile.icon.Default"
             android:enabled="true"
             android:exported="true"
-            android:icon="@mipmap/app_icon"
+            android:icon="@mipmap/new_logo_99"
             android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
